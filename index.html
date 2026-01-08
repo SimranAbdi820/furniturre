@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Furniture Project</title>
+
+    <style>
+        :root {
+            --primary: #D9A37C;
+            --secondary: #fcf2eb;
+            --accent: #9292c4;
+            --text: #666;
+            --bg: #f2ddce;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        /* ===== Body ===== */
+        body {
+            margin: 0;
+            font-family: Georgia, 'Times New Roman', Times, serif;
+            color: var(--text);
+            background: var(--secondary);
+            text-transform: capitalize;
+        }
+
+        /* ===== NAV ===== */
+        nav {
+            padding: 20px;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            padding: 0;
+            margin: 0;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .search {
+            width: 24px;
+            position: absolute;
+            top: 25px;
+            right: 40px;
+            /* default right space */
+            transition: 0.3s ease;
+        }
+
+
+        /* ===== HERO ===== */
+        .hero {
+            position: relative;
+            padding: 60px 40px 120px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin: 0 0 15px;
+        }
+
+        .hero p {
+            line-height: 1.6;
+            max-width: 420px;
+        }
+
+        .btn {
+            margin-top: 20px;
+            padding: 12px 24px;
+            background: var(--accent);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        /* hero shapes + image */
+        .shape {
+            position: absolute;
+            right: 60px;
+            top: 40px;
+        }
+
+        /* ===== HOT DEALS ===== */
+        .about {
+            padding: 40px;
+        }
+
+        .about h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2rem;
+
+        }
+
+        .center-part {
+            background: var(--bg);
+            border-radius: 10px;
+            padding: 30px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            text-align: center;
+        }
+
+        .icon {
+            width: 40px;
+            margin-bottom: 10px;
+
+        }
+
+        .section {
+            width: 1100px;
+            margin: 60px auto;
+        }
+
+        /* title */
+        .section h2 {
+            text-align: center;
+            font-size: 2rem;
+
+            margin-bottom: 30px;
+
+
+        }
+
+        /* big container */
+        .product {
+            position: relative;
+            background: #f3e4d9;
+            border-radius: 20px;
+            padding: 40px;
+        }
+
+        /* TOP CARD */
+        .top {
+            display: grid;
+            grid-template-columns: 1.3fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        /* text */
+        .text p {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            color: var(--text);
+            margin-bottom: 20px;
+        }
+
+
+
+        /* image area */
+        .image-box {
+            position: relative;
+            height: 320px;
+        }
+
+        /* rounded background */
+        .bg-shape {
+            position: absolute;
+            right: 0;
+            top: 0;
+            width: 280px;
+            height: 360px;
+            background: var(--primary);
+            border-radius: 200px 200px 20px 20px;
+            margin: -70px -70px;
+        }
+
+        /* chair image */
+        .image-box img {
+            position: absolute;
+            right: 20px;
+            bottom: 0;
+            width: 260px;
+            z-index: 2;
+        }
+
+        /* BOTTOM CARD */
+        .bottom {
+            margin-top: 40px;
+            display: grid;
+            grid-template-columns: 1fr 1.3fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .shape3 {
+            position: absolute;
+            left: 0;
+            bottom: 30px;
+            width: 280px;
+            height: 360px;
+            background: var(--primary);
+            border-radius: 200px 200px 20px 20px;
+            margin: -70px -70px;
+
+        }
+
+        .bottom img {
+            width: 260px;
+            margin-bottom: -100px;
+            z-index: 2;
+        }
+
+        .bottom p {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            color: #7a5a44;
+            margin-bottom: 15px;
+        }
+
+        .furniture-section {
+            width: 90%;
+            max-width: 1200px;
+            margin: auto;
+            padding: 60px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 36px;
+            margin-bottom: 40px;
+            color: #4b2e21;
+        }
+
+        .filter-buttons {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .filter-buttons button {
+            background: #f1d9c6;
+            border: none;
+            padding: 12px 22px;
+            margin: 6px;
+            border-radius: 12px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+        }
+
+        .product-card {
+            background: #f7e6d8;
+            border-radius: 18px;
+            padding: 20px;
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: contain;
+            margin-bottom: 15px;
+        }
+
+        .product-info {
+            background: #f1d2b8;
+            padding: 15px;
+            border-radius: 12px;
+        }
+
+        .product-info h4 {
+            margin: 0;
+            font-size: 14px;
+        }
+
+        .product-info p {
+            margin: 5px 0 0;
+            font-size: 13px;
+        }
+
+        .brand-section {
+            background: #fdf3ec;
+            padding: 80px 0;
+        }
+
+        .brand-content {
+            width: 90%;
+            max-width: 1200px;
+            margin: auto;
+            display: flex;
+            align-items: center;
+            gap: 60px;
+        }
+
+        /* LEFT IMAGE */
+        .brand-image {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+        }
+
+        .shape5 {
+            width: 380px;
+            height: 350px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* RIGHT TEXT */
+        .brand-text {
+            flex: 1;
+        }
+
+        .brand-text h2 {
+            font-size: 36px;
+            margin-bottom: 20px;
+        }
+
+        .brand-text p {
+            line-height: 1.7;
+            margin-bottom: 30px;
+        }
+
+        /* ROOT FOOTER STYLES */
+        .footer-section {
+            background: var(--primary);
+            padding: 40px 20px;
+            font-family: Arial, sans-serif;
+            color: var(--text);
+        }
+
+        /* FOOTER COLUMNS CONTAINER */
+        .footer-container {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            max-width: 960px;
+            margin: 0 auto 30px auto;
+            gap: 30px;
+        }
+
+        /* EACH COLUMN */
+        .footer-col h4 {
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 12px;
+            text-transform: capitalize;
+        }
+
+        .footer-col ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .footer-col li {
+            font-size: 14px;
+            margin-bottom: 8px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .footer-col li:hover {
+            color: var(--text);
+        }
+
+        /* SUBSCRIBE  */
+        .subscribe {
+            max-width: 960px;
+            margin: 0 auto;
+            display: flex;
+            gap: 10px;
+        }
+
+        .subscribe input {
+            flex: 1;
+            padding: 12px 14px;
+            border: 1px solid #ddd;
+            font-size: 14px;
+            border-radius: 3px;
+            outline: none;
+        }
+
+        .subscribe button {
+            padding: 12px 20px;
+            background: var(--accent);
+            border: none;
+            color: #fff;
+            font-size: 14px;
+            cursor: pointer;
+            border-radius: 3px;
+            transition: 0.2s;
+        }
+
+        .subscribe button:hover {
+            background: #8a6d4f;
+        }
+
+        /* RESPONSIVE */
+        /* =====================
+   RESPONSIVE DESIGN
+===================== */
+
+/* ---------- Tablets & Small Laptops ---------- */
+@media (max-width: 1024px) {
+
+    .section {
+        width: 95%;
+    }
+
+    .hero {
+        padding: 40px 20px 80px;
+        text-align: center;
+    }
+
+    .hero h1 {
+        font-size: 2.5rem;
+    }
+
+    .shape {
+        position: static;
+        width: 260px;
+        margin: 30px auto;
+        display: block;
+    }
+
+    .center-part {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .top,
+    .bottom {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .bg-shape,
+    .shape3 {
+        display: none;
+    }
+
+    .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .brand-content {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+/* ---------- Mobile Devices ---------- */
+@media (max-width: 768px) {
+
+    nav ul {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .search {
+        position: static;
+        margin: 10px auto;
+        display: block;
+    }
+
+    .hero h1 {
+        font-size: 2rem;
+    }
+
+    .center-part {
+        grid-template-columns: 1fr;
+    }
+
+    .btn {
+        width: 100%;
+    }
+
+    .shape5 {
+        width: 260px;
+        height: 260px;
+    }
+
+    .product-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-container {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .subscribe {
+        flex-direction: column;
+    }
+
+    .subscribe button {
+        width: 100%;
+    }
+}
+
+/* ---------- Small Phones ---------- */
+@media (max-width: 480px) {
+
+    .hero {
+        padding: 30px 15px 60px;
+    }
+
+    .hero p {
+        font-size: 14px;
+    }
+
+    .brand-text h2 {
+        font-size: 24px;
+    }
+}
+
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <nav>
+            <ul>
+                <li><a href="#">home</a></li>
+                <li><a href="#">about</a></li>
+                <li><a href="#">review</a></li>
+                <li><a href="#">contact</a></li>
+            </ul>
+        </nav>
+        <img src="/img/search.png" alt="" class="search">
+    </header>
+
+    <section class="hero">
+        <h1>modern <br> furniture</h1>
+        <p>
+            we design and build furniture that is built to last for generations
+            and crafted with comfort and style.
+        </p>
+        <img src="/img/Cristina_Lello_-_Art_director_in_Venezia__Italy-removebg-preview.png" class="shape"
+            alt="Decorative shape">
+        <button class="btn">shop now</button>
+    </section>
+
+    <section class="about">
+        <h2>hot deals for you</h2>
+        <div class="center-part">
+
+            <div>
+                <img src="/img/d.png" class="icon" alt="Free shipping icon">
+                <h4>free shipping</h4>
+                <p>on all orders over $100 worldwide</p>
+            </div>
+
+            <div>
+                <img src="/img/m.png" class="icon" alt="Save money icon">
+                <h4>save money</h4>
+                <p>best prices with quality guarantee</p>
+            </div>
+
+            <div>
+                <img src="/img/c.png" class="icon" alt="Contact us icon">
+                <h4>contact with us</h4>
+                <p>24/7 friendly customer support</p>
+            </div>
+        </div>
+    </section>
+    <section class="section">
+        <h2>This Week Featured Product</h2>
+
+        <div class="product">
+
+            <!-- TOP -->
+            <div class="top">
+                <div class="text">
+                    <p>
+                        Bring style to each room in your house. Comforting
+                        upholstery, breathable fabrics ensure warmth.
+                        There are plenty of combinations worth planning to
+                        elevate your living room or a cozy corner at the
+                        same time.
+                    </p>
+                    <button class="btn">Shop Now</button>
+                </div>
+
+                <div class="image-box">
+                    <div class="bg-shape"></div>
+
+                    <img src="/img/k2.png" alt="">
+                </div>
+            </div>
+
+            <!-- BOTTOM -->
+            <div class="bottom">
+                <div class="shape3"></div>
+                <img src="/img/k1.png" alt="">
+                <div>
+                    <p>
+                        Bring style to each room in your house. Comforting
+                        upholstery, breathable fabrics ensure warmth.
+                        There are plenty of combinations worth planning to
+                        elevate your living room or a cozy corner at the
+                        same time.
+                    </p>
+                    <button class="btn">Shop Now</button>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="furniture-section">
+
+        <h2 class="section-title">A Huge Collection Of Furniture</h2>
+
+        <div class="filter-buttons">
+            <button>Anders</button>
+            <button>Silva</button>
+            <button>Elli Amen</button>
+            <button>Naz</button>
+            <button>Oklon</button>
+            <button>Elise</button>
+        </div>
+
+        <div class="product-grid">
+
+            <div class="product-card">
+                <img src="/img/p1.png">
+                <div class="product-info">
+                    <h4>Chair, Doma</h4>
+                    <p>$229</p>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="/img/p2.png">
+                <div class="product-info">
+                    <h4>Armchair, Anela</h4>
+                    <p>$466</p>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="/img/p3.png">
+                <div class="product-info">
+                    <h4>Chair, Aneta</h4>
+                    <p>$399</p>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="/img/p4.png">
+                <div class="product-info">
+                    <h4>Chair, Loma</h4>
+                    <p>$419</p>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="/img/p5.png">
+                <div class="product-info">
+                    <h4>Sofa, Elora</h4>
+                    <p>$599</p>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="/img/p4.png">
+                <div class="product-info">
+                    <h4>Chair, Atti</h4>
+                    <p>$390</p>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="/img/p7.png">
+                <div class="product-info">
+                    <h4>Chair, Lona</h4>
+                    <p>$499</p>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="/img/p1.png">
+                <div class="product-info">
+                    <h4>Sofa, Elora</h4>
+                    <p>$329</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+    <section class="brand-section">
+
+        <div class="brand-content">
+
+            <div class="brand-image">
+                <div class="shape5">
+                    <img src="/img/p8.png" alt="">
+                </div>
+            </div>
+
+            <div class="brand-text">
+                <h2>We Are The Biggest<br>Furniture Brands</h2>
+                <p>
+                    For over decades, we have been offering well-designed and
+                    comfortable furniture for everyday use, combining quality,
+                    style, and sustainability at fair prices.
+                </p>
+                <button class="btn">Shop now</button>
+            </div>
+
+        </div>
+
+    </section>
+    <footer class="footer-section">
+        <div class="footer-container">
+
+            <div class="footer-col">
+                <h4>Shop Info</h4>
+                <ul>
+                    <li>Free delivery</li>
+                    <li>Easy return</li>
+                    <li>Money back</li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Help</h4>
+                <ul>
+                    <li>FAQs</li>
+                    <li>Shipping Info</li>
+                    <li>Contact Us</li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Company</h4>
+                <ul>
+                    <li>About Us</li>
+                    <li>Careers</li>
+                    <li>Privacy Policy</li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Brand</h4>
+                <ul>
+                    <li>Instagram</li>
+                    <li>Facebook</li>
+                    <li>Twitter</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="subscribe">
+            <input type="text" placeholder="Your email address">
+            <button>Subscribe</button>
+        </div>
+    </footer>
+
+
+</body>
+
+</html>
